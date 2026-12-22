@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Palette, Globe, Smartphone, Layout, Sparkles, Share2, Video, Image as ImageIcon, Megaphone, Search, Users, Server } from "lucide-react";
+import { ArrowUpRight, Palette, Globe, Smartphone, Sparkles, Image as ImageIcon, Server } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const MotionLink = motion.create(Link);
 
 const services = [
   { icon: Palette, title: "Branding & Identity", desc: "Logo systems, brand books, visual languages that earn trust." },
@@ -37,8 +40,9 @@ export function Services() {
 
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {services.map((s, i) => (
-            <motion.a
-              href="#contact"
+            <MotionLink
+              to="/#contact"
+              state={{ projectType: s.title }}
               key={s.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -55,7 +59,7 @@ export function Services() {
               </div>
               <h3 className="relative mt-5 font-display text-lg font-semibold">{s.title}</h3>
               <p className="relative mt-1.5 text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-            </motion.a>
+            </MotionLink>
           ))}
         </div>
       </div>

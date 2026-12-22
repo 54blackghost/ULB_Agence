@@ -1,4 +1,33 @@
 import { Facebook, MessageCircle, Music2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { FACEBOOK_URL, TIKTOK_URL, WHATSAPP_URL } from "../../lib/contact";
+
+const columns = [
+  {
+    title: "Services",
+    links: ["Branding", "Web Dev", "Mobile Apps", "Graphic Design", "AI Solutions", "Hosting"].map((label) => ({ label, to: "/#services" })),
+  },
+  {
+    title: "Explore",
+    links: [
+      { label: "Our work", to: "/work" },
+      { label: "Digital products", to: "/products" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", to: "/#about" },
+      { label: "Contact", to: "/#contact" },
+    ],
+  },
+];
+
+const socials = [
+  { label: "Facebook", href: FACEBOOK_URL, icon: Facebook },
+  { label: "TikTok", href: TIKTOK_URL, icon: Music2 },
+  { label: "WhatsApp", href: WHATSAPP_URL, icon: MessageCircle },
+];
 
 export function Footer() {
   return (
@@ -13,39 +42,36 @@ export function Footer() {
             <p className="mt-4 text-sm text-muted-foreground max-w-sm">
               Africa's creative tech agency. Helping brands, startups and creators build visibility and influence.
             </p>
-            <form onSubmit={(e) => e.preventDefault()} className="mt-6 flex max-w-sm gap-2">
-              <input type="email" placeholder="Your email" className="flex-1 h-11 rounded-full bg-input/40 border border-border px-4 text-sm focus:outline-none focus:border-primary/60 transition" />
-              <button className="h-11 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90 transition">Subscribe</button>
-            </form>
+            <Link to="/#contact" className="mt-6 inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:opacity-90 transition">
+              Start a Project
+            </Link>
           </div>
 
-          <FooterCol title="Services" links={["Branding", "Web Dev", "Mobile Apps", "UI/UX", "AI Solutions", "SEO"]} />
-          <FooterCol title="Marketplace" links={["Design Packs", "Templates", "Video Services", "Branding Kits", "AI Tools"]} />
-          <FooterCol title="Company" links={["About", "Work", "Contact", "Careers", "Press Kit"]} />
+          {columns.map((c) => (
+            <div key={c.title}>
+              <p className="font-display font-semibold text-sm">{c.title}</p>
+              <ul className="mt-4 space-y-2.5">
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    <Link to={l.to} className="text-sm text-muted-foreground hover:text-foreground transition">{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <div className="mt-14 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} ULB Agence. Crafted in Africa, built for the world.</p>
           <div className="flex items-center gap-3">
-            <a aria-label="Facebook" href="#" className="h-9 w-9 grid place-items-center rounded-full glass hover:text-primary transition"><Facebook size={14} /></a>
-            <a aria-label="TikTok" href="#" className="h-9 w-9 grid place-items-center rounded-full glass hover:text-primary transition"><Music2 size={14} /></a>
-            <a aria-label="WhatsApp" href="https://wa.me/237678994026" className="h-9 w-9 grid place-items-center rounded-full glass hover:text-primary transition"><MessageCircle size={14} /></a>
+            {socials.map((s) => (
+              <a key={s.label} aria-label={s.label} href={s.href} target="_blank" rel="noreferrer" className="h-9 w-9 grid place-items-center rounded-full glass hover:text-primary transition">
+                <s.icon size={14} />
+              </a>
+            ))}
           </div>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterCol({ title, links }: { title: string; links: string[] }) {
-  return (
-    <div>
-      <p className="font-display font-semibold text-sm">{title}</p>
-      <ul className="mt-4 space-y-2.5">
-        {links.map((l) => (
-          <li key={l}><a href="#" className="text-sm text-muted-foreground hover:text-foreground transition">{l}</a></li>
-        ))}
-      </ul>
-    </div>
   );
 }

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Brush, Code2, Megaphone, Camera, Server } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroBg from "/src/assets/hero-bg.jpg";
 
 const floatingCards = [
@@ -75,12 +76,12 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.5 }}
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
-          <a href="#contact" className="group inline-flex items-center gap-2 h-12 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground glow-orange-sm hover:scale-[1.02] transition">
+          <Link to="/#contact" className="group inline-flex items-center gap-2 h-12 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground glow-orange-sm hover:scale-[1.02] transition">
             Start a Project <ArrowRight size={16} className="group-hover:translate-x-0.5 transition" />
-          </a>
-          <a href="#services" className="inline-flex items-center gap-2 h-12 rounded-full glass-strong px-6 text-sm font-medium hover:bg-white/10 transition">
+          </Link>
+          <Link to="/#services" className="inline-flex items-center gap-2 h-12 rounded-full glass-strong px-6 text-sm font-medium hover:bg-white/10 transition">
             Explore Services
-          </a>
+          </Link>
         </motion.div>
 
         {/* logos strip */}
