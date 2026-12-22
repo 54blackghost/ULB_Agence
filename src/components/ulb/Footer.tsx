@@ -62,7 +62,10 @@ export function Footer() {
         </div>
 
         <div className="mt-14 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} ULB Agence. Crafted in Africa, built for the world.</p>
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} ULB Agence. Crafted in Africa, built for the world.
+            <Link to="/admin" className="ml-3 hover:text-foreground transition">Admin</Link>
+          </p>
           <div className="flex items-center gap-3">
             {socials.map((s) => (
               <a key={s.label} aria-label={s.label} href={s.href} target="_blank" rel="noreferrer" className="h-9 w-9 grid place-items-center rounded-full glass hover:text-primary transition">
