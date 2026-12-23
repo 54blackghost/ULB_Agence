@@ -6,6 +6,7 @@ import { detectProvider, linkProblem, type MediaKind } from "../../lib/media";
 import { supabase } from "../../lib/supabase";
 import { MediaThumb } from "../ulb/MediaThumb";
 import { DriveUpload } from "./DriveUpload";
+import { ImageUpload } from "./ImageUpload";
 import { Check, ErrorText, Field, inputClass, primaryButton, quietButton } from "./fields";
 
 const emptyProject = (): Project => ({
@@ -148,6 +149,7 @@ export function ProjectForm({ project, categories, onSaved, onCancel }: Props) {
 
       <fieldset className="space-y-4 rounded-2xl border border-border p-4 sm:p-6">
         <legend className="px-2 font-display font-semibold">Photos et vidéos</legend>
+        <ImageUpload multiple label="Choisir des images sur l'ordinateur" onBusyChange={setUploading} onUploaded={(url) => addMedia(url, "image")} />
         <DriveUpload
           accept="image/*,video/*"
           multiple
@@ -181,7 +183,7 @@ export function ProjectForm({ project, categories, onSaved, onCancel }: Props) {
         </div>
         <ErrorText>{linkError}</ErrorText>
         <p className="text-xs text-muted-foreground">
-          Un lien Drive collé doit être partagé avec « Tous les utilisateurs disposant du lien ». Le premier média sert de couverture.
+          Les vidéos se mettent par lien (Drive, YouTube ou TeraBox). Un lien Drive collé doit être partagé avec « Tous les utilisateurs disposant du lien ». Le premier média sert de couverture.
         </p>
 
         <ul className="space-y-3">
@@ -199,6 +201,13 @@ export function ProjectForm({ project, categories, onSaved, onCancel }: Props) {
                     value={m.thumb_url ?? ""}
                     onChange={(e) => patchMedia(m.id, { thumb_url: e.target.value || null })}
                     className={inputClass}
+                  />
+                )}
+                {(m.provider === "terabox" || (m.kind === "video" && m.provider === "url")) && (
+                  <ImageUpload
+                    label={m.thumb_url ? "Remplacer la couverture" : "Choisir une image de couverture"}
+                    onBusyChange={setUploading}
+                    onUploaded={(url) => patchMedia(m.id, { thumb_url: url })}
                   />
                 )}
               </div>

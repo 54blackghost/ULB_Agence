@@ -1,7 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+// Filled in by vite.config.ts from VITE_SUPABASE_URL / SUPABASE_URL (and the matching public key).
+declare const __SUPABASE_URL__: string;
+declare const __SUPABASE_ANON_KEY__: string;
 
-/** null while the environment variables are missing: the site then shows its built-in content. */
+const url = __SUPABASE_URL__;
+const key = __SUPABASE_ANON_KEY__;
+
+/** null while the environment variables are missing: /admin then explains how to configure them. */
 export const supabase = url && key ? createClient(url, key) : null;

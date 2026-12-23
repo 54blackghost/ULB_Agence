@@ -13,7 +13,8 @@ Supabase garde les textes et les liens. Les photos et vidéos restent sur Google
    insert into public.admins (user_id) values ('COLLEZ-UID-ICI');
    ```
 
-5. Dans les réglages d'authentification, désactivez les inscriptions publiques. Un inconnu inscrit ne pourrait rien modifier, mais elles ne servent à rien ici.
+5. Pour pouvoir envoyer des images depuis l'ordinateur, exécutez aussi dans **SQL Editor** le contenu de `supabase/migrations/20261223000000_media_storage.sql` (une seule fois). Il crée le stockage `media` : images de 10 Mo maximum, modifiables seulement par les admins.
+6. Dans les réglages d'authentification, désactivez les inscriptions publiques. Un inconnu inscrit ne pourrait rien modifier, mais elles ne servent à rien ici.
 
 ## 2. Variables
 

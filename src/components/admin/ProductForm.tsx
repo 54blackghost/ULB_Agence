@@ -5,6 +5,7 @@ import { imageUrl, linkProblem } from "../../lib/media";
 import { supabase } from "../../lib/supabase";
 import { MediaThumb } from "../ulb/MediaThumb";
 import { DriveUpload } from "./DriveUpload";
+import { ImageUpload } from "./ImageUpload";
 import { Check, ErrorText, Field, inputClass, primaryButton, quietButton } from "./fields";
 
 const emptyProduct = (): Product => ({
@@ -89,13 +90,18 @@ export function ProductForm({ product, onSaved, onCancel }: Props) {
         <textarea rows={4} value={form.description} onChange={(e) => set({ description: e.target.value })} className={inputClass} />
       </Field>
       <div className="space-y-3">
-        <Field label="Image (lien Drive partagé)">
+        <p className="text-sm">Image du produit</p>
+        <ImageUpload label={form.cover_url ? "Remplacer l'image" : "Choisir une image"} onBusyChange={setUploading} onUploaded={(url) => set({ cover_url: url })} />
+        <Field label="Ou coller un lien (Drive partagé ou lien direct)">
           <input value={form.cover_url ?? ""} placeholder="https://drive.google.com/file/d/…" onChange={(e) => set({ cover_url: e.target.value })} className={inputClass} />
         </Field>
         <DriveUpload accept="image/*" onBusyChange={setUploading} onUploaded={(url) => set({ cover_url: url })} />
         {form.cover_url && (
-          <div className="relative h-32 w-44 overflow-hidden rounded-xl">
-            <MediaThumb media={{ kind: "image", provider: "url", url: form.cover_url, thumb_url: null }} alt="Aperçu" width={400} />
+          <div className="flex items-end gap-3">
+            <div className="relative h-32 w-44 overflow-hidden rounded-xl">
+              <MediaThumb media={{ kind: "image", provider: "url", url: form.cover_url, thumb_url: null }} alt="Aperçu" width={400} />
+            </div>
+            <button type="button" onClick={() => set({ cover_url: null })} className="text-sm text-red-400 hover:underline">Retirer l'image</button>
           </div>
         )}
       </div>
